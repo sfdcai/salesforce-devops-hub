@@ -8,12 +8,14 @@ const footerLinks = {
     { label: "Case Studies", to: "/case-studies" },
   ],
   Resources: [
+    { label: "🎨 Theme Preview", to: "/theme-preview" },
     { label: "Blog", to: "/blog" },
     { label: "Sustainability", to: "/sustainability" },
-    { label: "Documentation", to: "https://sfdx.duckdns.org/docs", external: true },
+    { label: "Documentation", to: "/docs" },
   ],
   Company: [
     { label: "About", to: "/about" },
+    { label: "Brand Guidelines", to: "/brand" },
     { label: "Privacy", to: "/privacy" },
     { label: "Terms", to: "/terms" },
   ],

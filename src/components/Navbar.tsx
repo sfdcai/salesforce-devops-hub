@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -9,8 +9,9 @@ const navLinks = [
   { label: "Case Studies", to: "/case-studies" },
   { label: "Pricing", to: "/pricing" },
   { label: "Blog", to: "/blog" },
-  { label: "Sustainability", to: "/sustainability" },
+  { label: "Theme Preview", to: "/theme-preview" },
   { label: "About", to: "/about" },
+  { label: "Brand", to: "/brand" },
 ];
 
 export function Navbar() {
@@ -28,27 +29,41 @@ export function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`text-sm font-medium transition-colors duration-200 ${
-                location.pathname === link.to
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-primary"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          {navLinks.map((link) => {
+            const isTheme = link.to === "/theme-preview";
+            const isActive = location.pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 ${
+                  isActive
+                    ? "text-primary"
+                    : isTheme
+                    ? "text-sky-400 hover:text-sky-300 font-semibold"
+                    : "text-muted-foreground hover:text-primary"
+                }`}
+              >
+                {isTheme && <Sparkles size={13} className="text-sky-400" />}
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <a href="https://sfdx.duckdns.org/login" target="_blank" rel="noopener noreferrer">
+          <div className="hidden xl:flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-950/40 px-3 py-1 text-[11px] font-medium text-sky-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>v0.1.0 · Live Engine</span>
+          </div>
+          <a href="/app?mode=login">
             <Button variant="ghost" size="sm">Log in</Button>
           </a>
-          <a href="https://sfdx.duckdns.org/register" target="_blank" rel="noopener noreferrer">
+          <a href="/app?mode=register">
             <Button size="sm">Start Free</Button>
           </a>
         </div>
@@ -80,10 +95,10 @@ export function Navbar() {
               </Link>
             ))}
             <div className="flex gap-3 pt-2">
-              <a href="https://sfdx.duckdns.org/login" target="_blank" rel="noopener noreferrer" className="flex-1">
+              <a href="/app?mode=login" className="flex-1">
                 <Button variant="outline" size="sm" className="w-full">Log in</Button>
               </a>
-              <a href="https://sfdx.duckdns.org/register" target="_blank" rel="noopener noreferrer" className="flex-1">
+              <a href="/app?mode=register" className="flex-1">
                 <Button size="sm" className="w-full">Start Free</Button>
               </a>
             </div>
