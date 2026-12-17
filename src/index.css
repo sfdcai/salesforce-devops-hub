@@ -1,15 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Default: Option 1: Soft Pastel Sky & Slate */
+  /* Day Mode: Precision Cobalt */
   :root,
-  [data-theme="sky-slate"],
   [data-theme="light"] {
-    --background: 210 40% 98%;
+    color-scheme: light;
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -25,12 +25,12 @@
     --secondary-foreground: 222 47% 11%;
 
     --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted-foreground: 215 16% 42%;
 
     --accent: 199 89% 48%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 350 89% 60%;
+    --destructive: 347 77% 50%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 32% 91%;
@@ -40,11 +40,11 @@
     --radius: 0.5rem;
 
     --surface: 0 0% 100%;
-    --surface-alt: 210 40% 96%;
+    --surface-alt: 210 40% 98%;
     --text-primary: 222 47% 11%;
-    --text-secondary: 215 16% 47%;
-    --success: 160 84% 39%;
-    --warning: 38 92% 50%;
+    --text-secondary: 215 16% 42%;
+    --success: 160 84% 35%;
+    --warning: 38 92% 45%;
 
     --sidebar-background: 210 40% 98%;
     --sidebar-foreground: 222 47% 11%;
@@ -56,105 +56,55 @@
     --sidebar-ring: 199 89% 40%;
   }
 
-  /* Option 4: Pastel Cloud Mint & Cyan */
-  [data-theme="cloud-mint"],
-  [data-theme="mint"] {
-    --background: 180 33% 97%;
-    --foreground: 191 65% 9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 191 65% 9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 191 65% 9%;
-
-    --primary: 189 94% 37%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 180 30% 94%;
-    --secondary-foreground: 191 65% 9%;
-
-    --muted: 180 30% 94%;
-    --muted-foreground: 189 21% 39%;
-
-    --accent: 173 80% 40%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 350 89% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 180 28% 87%;
-    --input: 180 28% 87%;
-    --ring: 189 94% 37%;
-
-    --radius: 0.5rem;
-
-    --surface: 0 0% 100%;
-    --surface-alt: 180 30% 94%;
-    --text-primary: 191 65% 9%;
-    --text-secondary: 189 21% 39%;
-    --success: 160 84% 39%;
-    --warning: 38 92% 50%;
-
-    --sidebar-background: 180 33% 97%;
-    --sidebar-foreground: 191 65% 9%;
-    --sidebar-primary: 189 94% 37%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 180 30% 94%;
-    --sidebar-accent-foreground: 191 65% 9%;
-    --sidebar-border: 180 28% 87%;
-    --sidebar-ring: 189 94% 37%;
-  }
-
-  /* Option 5: Subtle Twilight Pastel (Soft Dim Dark) */
-  [data-theme="twilight"],
+  /* Night Mode: Obsidian Precision Cobalt */
   [data-theme="dark"],
   .dark {
-    --background: 221 24% 14%;
-    --foreground: 210 40% 96%;
+    color-scheme: dark;
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
 
-    --card: 221 24% 18%;
-    --card-foreground: 210 40% 96%;
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 221 24% 18%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 199 89% 56%;
+    --primary-foreground: 222 47% 8%;
 
-    --secondary: 221 24% 22%;
-    --secondary-foreground: 210 40% 96%;
+    --secondary: 217 33% 16%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 221 24% 22%;
-    --muted-foreground: 215 16% 65%;
+    --muted: 217 33% 16%;
+    --muted-foreground: 215 20% 65%;
 
     --accent: 199 89% 60%;
-    --accent-foreground: 221 24% 14%;
+    --accent-foreground: 222 47% 8%;
 
-    --destructive: 350 89% 65%;
+    --destructive: 350 89% 62%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 221 24% 28%;
-    --input: 221 24% 28%;
-    --ring: 239 84% 67%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 199 89% 56%;
 
     --radius: 0.5rem;
 
-    --surface: 221 24% 18%;
-    --surface-alt: 221 24% 22%;
-    --text-primary: 210 40% 96%;
-    --text-secondary: 215 16% 65%;
+    --surface: 222 47% 10%;
+    --surface-alt: 217 33% 15%;
+    --text-primary: 210 40% 98%;
+    --text-secondary: 215 20% 65%;
     --success: 160 84% 45%;
     --warning: 38 92% 55%;
 
-    --sidebar-background: 221 24% 14%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 239 84% 67%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 221 24% 22%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 221 24% 28%;
-    --sidebar-ring: 239 84% 67%;
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 56%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 217 33% 16%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 18%;
+    --sidebar-ring: 199 89% 56%;
   }
 }
 
@@ -165,7 +115,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -181,7 +131,7 @@
 
 @layer utilities {
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
   }
 
   .text-gradient {
@@ -197,6 +147,6 @@
   }
 
   .surface-glass {
-    @apply bg-card/80 backdrop-blur-xl border border-border;
+    @apply bg-card/85 backdrop-blur-xl border border-border;
   }
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Pre-Flight User-Reference Sanitization">
+  <rect width="960" height="420" rx="16" fill="#0b1220"/>
+  <rect x="1" y="1" width="958" height="418" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Pre-Flight User-Reference Sanitization</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">AUTOMATICALLY CATCH &amp; CLEAN SANDBOX USERNAMES BEFORE METADATA API DEPLOY</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#1e293b" stroke-width="1"/>
+  
+  <rect x="40" y="125" width="420" height="235" rx="12" fill="#0f172a" stroke="#e11d48" stroke-width="2"/>
+  <text x="60" y="160" fill="#fb7185" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">RAW SANDBOX XML (REJECTED BY PROD)</text>
+  <text x="60" y="195" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">&lt;Dashboard&gt;</text>
+  <text x="60" y="220" fill="#fb7185" font-family="JetBrains Mono,monospace" font-size="12">  &lt;runningUser&gt;amit@co.com.uat&lt;/runningUser&gt;</text>
+  <text x="60" y="245" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">&lt;/Dashboard&gt;</text>
+  <text x="60" y="295" fill="#fda4af" font-family="Inter,sans-serif" font-size="12">Error: In field: runningUser - no User named</text>
+  <text x="60" y="315" fill="#fda4af" font-family="Inter,sans-serif" font-size="12">amit@co.com.uat found in Production.</text>
+
+  <rect x="500" y="125" width="420" height="235" rx="12" fill="#0f172a" stroke="#059669" stroke-width="2"/>
+  <text x="520" y="160" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">SANITIZED DELTA (PASSES PRE-FLIGHT)</text>
+  <text x="520" y="195" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">&lt;Dashboard&gt;</text>
+  <text x="520" y="220" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">  &lt;runningUser&gt;amit@co.com&lt;/runningUser&gt;</text>
+  <text x="520" y="245" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">&lt;/Dashboard&gt;</text>
+  <text x="520" y="295" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="12">Pre-flight stripped .uat suffix &amp; verified</text>
+  <text x="520" y="315" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="12">destructive-change + Prod confirmation gates.</text>
+
+</svg>

@@ -46,7 +46,7 @@ export default function About() {
                 We built the tool we wished existed
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                SFDX DevOps Platform was born from frustration with Change Sets, fragile CI scripts,
+                DeployOrg was born from frustration with Change Sets, fragile CI scripts,
                 and expensive managed packages that lock you into their ecosystem. We wanted
                 something that runs real sf CLI commands, shows you exactly what's happening,
                 and keeps your metadata organized.
@@ -148,7 +148,7 @@ export default function About() {
               <h2 className="text-3xl font-bold tracking-tight mb-6">
                 Built by developers, for developers.
               </h2>
-              <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
+              <a href="https://app.deployorg.com/register">
                 <Button variant="hero" size="xl">
                   Try It Free <ArrowRight className="ml-1 h-5 w-5" />
                 </Button>

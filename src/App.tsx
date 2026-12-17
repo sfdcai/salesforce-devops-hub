@@ -1,5 +1,4 @@
 import BrandGuidelines from "./pages/BrandGuidelines.tsx";
-import ThemePreview from "./pages/ThemePreview.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -40,8 +39,6 @@ const App = () => (
           <Route path="/terms" element={<Terms />} />
           <Route path="/brand" element={<BrandGuidelines />} />
           <Route path="/brand-guidelines" element={<BrandGuidelines />} />
-          <Route path="/theme-preview" element={<ThemePreview />} />
-          <Route path="/themes" element={<ThemePreview />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

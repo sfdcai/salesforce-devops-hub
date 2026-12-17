@@ -3,7 +3,72 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Tag } from "lucide-react";
 
-export const blogPosts = [
+
+type GeneratedPost = {
+  slug: string;
+  title: string;
+  excerpt?: string;
+  description?: string;
+  date: string;
+  readTime?: string;
+  category?: string;
+  content?: string;
+};
+
+const generatedModules = import.meta.glob<GeneratedPost>("../data/generated/*.json", { eager: true, import: "default" });
+export const generatedPosts: GeneratedPost[] = Object.values(generatedModules);
+
+const staticBlogPosts = [
+  {
+    slug: "salesforce-profile-permission-set-parity-guide",
+    title: "Salesforce Profile & Permission Set Parity: How to Diff FLS and Object Permissions Before Prod",
+    excerpt: "XML diffs on 15,000-line Profile files are unreadable. Learn how a structured parity matrix catches missing Field-Level Security and Object Permissions before production deploys.",
+    date: "2026-12-16",
+    readTime: "9 min",
+    category: "Technical Deep Dive",
+    featured: true,
+  },
+  {
+    slug: "migrating-from-salesforce-change-sets-2026",
+    title: "Migrating Off Salesforce Change Sets in 2026: A Practical Playbook for Release Managers",
+    excerpt: "Why teams are leaving manual Change Sets behind—and a step-by-step migration checklist to move to deterministic package.xml retrieval, delta builds, and automated validation.",
+    date: "2026-12-14",
+    readTime: "10 min",
+    category: "DevOps Strategy",
+    featured: true,
+  },
+  {
+    slug: "salesforce-delta-deployments-explained",
+    title: "Delta Deployments in Salesforce: How to Ship Only Changed Metadata Without Breaking Dependencies",
+    excerpt: "Deploying your entire repository on every release is slow and risky. See how delta packaging isolates changed components while keeping test execution fast and predictable.",
+    date: "2026-12-11",
+    readTime: "7 min",
+    category: "Technical Deep Dive",
+  },
+  {
+    slug: "salesforce-rollback-snapshots-and-recovery",
+    title: "Zero-Panic Releases: How SHA-256 Rollback Snapshots Protect Production Orgs",
+    excerpt: "When a production deployment introduces a regression, speed of recovery matters. Learn how pre-deploy target snapshots enable deterministic metadata rollbacks.",
+    date: "2026-12-08",
+    readTime: "6 min",
+    category: "Security",
+  },
+  {
+    slug: "salesforce-pre-flight-user-reference-sanitization",
+    title: "Pre-Flight Sanitization: Stripping Sandbox User References & Hardcoded IDs Before Deploy",
+    excerpt: "Sandbox usernames in Flow interviews, Approval Processes, and Dashboards cause silent deploy failures. Automate pre-flight sanitization before the Metadata API rejects your build.",
+    date: "2026-12-05",
+    readTime: "6 min",
+    category: "Technical Deep Dive",
+  },
+  {
+    slug: "self-hosted-salesforce-devops-zero-egress",
+    title: "Self-Hosted Salesforce DevOps: Why Regulated Teams Demand Zero Metadata Egress",
+    excerpt: "Financial and healthcare Salesforce orgs cannot ship proprietary Apex and schema to third-party SaaS clouds. Explore how self-hosted sf CLI execution keeps metadata inside your perimeter.",
+    date: "2026-12-02",
+    readTime: "8 min",
+    category: "Enterprise",
+  },
   {
     slug: "why-changesets-are-killing-your-velocity",
     title: "Why Changesets Are Killing Your Deployment Velocity",
@@ -11,7 +76,6 @@ export const blogPosts = [
     date: "2026-03-18",
     readTime: "8 min",
     category: "DevOps Strategy",
-    featured: true,
   },
   {
     slug: "salesforce-devops-roi-calculator",
@@ -20,12 +84,11 @@ export const blogPosts = [
     date: "2026-03-14",
     readTime: "12 min",
     category: "Enterprise",
-    featured: true,
   },
   {
     slug: "multi-tenant-isolation-salesforce",
     title: "Multi-Tenant Isolation: Why Your Salesforce DevOps Tool Needs Sandboxing",
-    excerpt: "Most deployment tools share environments between users. Here's why per-user filesystem isolation isn't optional for enterprise Salesforce teams — and how SFDX Platform implements it.",
+    excerpt: "Most deployment tools share environments between users. Here's why per-user filesystem isolation isn't optional for enterprise Salesforce teams — and how DeployOrg implements it.",
     date: "2026-03-10",
     readTime: "6 min",
     category: "Security",
@@ -41,7 +104,7 @@ export const blogPosts = [
   {
     slug: "auto-retry-deployment-strategy",
     title: "Auto-Retry Deployments: Stop Failing Because of One Bad Component",
-    excerpt: "A single failing ApexClass shouldn't block 47 other components. SFDX Platform's auto-retry removes failures and re-deploys the rest — here's how it works under the hood.",
+    excerpt: "A single failing ApexClass shouldn't block 47 other components. DeployOrg's auto-retry removes failures and re-deploys the rest — here's how it works under the hood.",
     date: "2026-03-01",
     readTime: "5 min",
     category: "Technical Deep Dive",
@@ -65,12 +128,25 @@ export const blogPosts = [
   {
     slug: "salesforce-cli-transparency",
     title: "CLI Transparency: Why You Should See Every Command Your Tool Runs",
-    excerpt: "Black-box deployment tools hide what's happening. SFDX Platform shows every sf CLI command, every output, every log. Here's why transparency builds trust — and catches bugs faster.",
+    excerpt: "Black-box deployment tools hide what's happening. DeployOrg shows every sf CLI command, every output, every log. Here's why transparency builds trust — and catches bugs faster.",
     date: "2026-02-15",
     readTime: "4 min",
     category: "Philosophy",
   },
 ];
+
+export const blogPosts = [
+  ...generatedPosts.map((g) => ({
+    slug: g.slug,
+    title: g.title,
+    excerpt: g.excerpt || g.description || "",
+    date: g.date,
+    readTime: g.readTime || "6 min",
+    category: g.category || "Salesforce DevOps",
+    featured: false,
+  })),
+  ...staticBlogPosts,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 export default function Blog() {
   const featured = blogPosts.filter((p) => p.featured);

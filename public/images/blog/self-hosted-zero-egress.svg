@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Self-Hosted Zero-Egress Architecture">
+  <rect width="960" height="420" rx="16" fill="#0b1220"/>
+  <rect x="1" y="1" width="958" height="418" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Self-Hosted Zero-Egress Architecture</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">ALL SF CLI EXECUTIONS &amp; WORKSPACES STAY INSIDE YOUR NETWORK PERIMETER</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#1e293b" stroke-width="1"/>
+  
+  <rect x="40" y="120" width="560" height="250" rx="14" fill="#0f172a" stroke="#0284c7" stroke-width="2"/>
+  <text x="65" y="155" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">YOUR PRIVATE INFRASTRUCTURE (VPC / ON-PREM)</text>
+  <rect x="65" y="180" width="240" height="75" rx="8" fill="#1e293b"/>
+  <text x="85" y="210" fill="#f8fafc" font-family="Inter,sans-serif" font-size="14" font-weight="700">User A Sandboxed FS</text>
+  <text x="85" y="232" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">/workspaces/tenant-a/</text>
+  <rect x="330" y="180" width="240" height="75" rx="8" fill="#1e293b"/>
+  <text x="350" y="210" fill="#f8fafc" font-family="Inter,sans-serif" font-size="14" font-weight="700">Local sf CLI Binary</text>
+  <text x="350" y="232" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">Direct TLS → Salesforce</text>
+  <rect x="65" y="275" width="505" height="70" rx="8" fill="#090d16" stroke="#1e293b"/>
+  <text x="85" y="307" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">✓ Zero third-party SaaS storage of Apex, Profiles, or OAuth URLs</text>
+  <text x="85" y="328" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">✓ Full SOC 2 / ISO 27001 local audit logs &amp; HTML diff archives</text>
+
+  <rect x="640" y="120" width="280" height="250" rx="14" fill="#0f172a" stroke="#1e293b"/>
+  <text x="665" y="155" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">SALESFORCE ORGS</text>
+  <rect x="665" y="185" width="230" height="50" rx="8" fill="#1e293b"/>
+  <text x="685" y="215" fill="#e2e8f0" font-family="JetBrains Mono,monospace" font-size="13">Dev / UAT Sandboxes</text>
+  <rect x="665" y="255" width="230" height="50" rx="8" fill="#1e293b"/>
+  <text x="685" y="285" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">Production Org</text>
+
+</svg>

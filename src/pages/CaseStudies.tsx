@@ -23,7 +23,7 @@ const caseStudies = [
     challenge:
       "Meridian's release team spent 40+ hours per sprint manually building change sets across 18 production and sandbox orgs. Deployments failed 34% of the time, requiring weekend rollbacks. Their DevOps lead described it as 'flying blind with every release.'",
     solution:
-      "Deployed SFDX Platform across all 18 orgs with project-level isolation. Introduced chunked retrieval to handle their 12,000+ metadata component footprint, and delta deployments with auto-retry to eliminate manual rollback procedures.",
+      "Deployed DeployOrg across all 18 orgs with project-level isolation. Introduced chunked retrieval to handle their 12,000+ metadata component footprint, and delta deployments with auto-retry to eliminate manual rollback procedures.",
     results: [
       { metric: "82%", label: "Reduction in deployment failures" },
       { metric: "37hrs", label: "Saved per sprint (from 40+ to ~3)" },
@@ -44,7 +44,7 @@ const caseStudies = [
     challenge:
       "Vantage operated under strict HIPAA compliance requirements. Every metadata change needed an audit trail, and their existing process — screenshots of change set contents emailed to a compliance team — was unsustainable. Deployments took 3–5 business days for approval alone.",
     solution:
-      "Implemented SFDX Platform with the HTML comparison report feature as the audit artifact. Each deployment now generates a timestamped, filterable diff report showing exactly what changed, what was added, and what was removed — directly shareable with compliance reviewers.",
+      "Implemented DeployOrg with the HTML comparison report feature as the audit artifact. Each deployment now generates a timestamped, filterable diff report showing exactly what changed, what was added, and what was removed — directly shareable with compliance reviewers.",
     results: [
       { metric: "91%", label: "Faster compliance review cycles" },
       { metric: "3 days → 2hrs", label: "Approval turnaround time" },
@@ -65,7 +65,7 @@ const caseStudies = [
     challenge:
       "Atlas manages Salesforce instances for 23 regional brands. Each brand has unique customizations, and the central IT team was drowning in manual retrieval and comparison work. A single cross-brand deployment took a dedicated team of 4 engineers an entire week.",
     solution:
-      "Rolled out SFDX Platform with per-brand project isolation. Each brand's Salesforce admin can now run their own retrieval and diff workflows, while the central DevOps team handles final deployments. Chunked retrieval made it possible to process their largest org (47,000+ components) without timeouts.",
+      "Rolled out DeployOrg with per-brand project isolation. Each brand's Salesforce admin can now run their own retrieval and diff workflows, while the central DevOps team handles final deployments. Chunked retrieval made it possible to process their largest org (47,000+ components) without timeouts.",
     results: [
       { metric: "23→1", label: "Deployment workflow standardized" },
       { metric: "5 days → 6hrs", label: "Cross-brand deploy cycle" },
@@ -74,7 +74,7 @@ const caseStudies = [
     ],
     timeline: "16 weeks phased rollout across all 23 brands",
     quote:
-      "We tried Copado and Gearset — both needed extensive configuration per org. SFDX Platform gave us project isolation out of the box. Twenty-three orgs, zero cross-contamination.",
+      "We tried Copado and Gearset — both needed extensive configuration per org. DeployOrg gave us project isolation out of the box. Twenty-three orgs, zero cross-contamination.",
     quotePerson: "James Whitfield, Director of Salesforce Engineering",
     tags: ["Multi-tenant", "Chunked retrieval", "Enterprise scale"],
   },
@@ -107,7 +107,7 @@ const caseStudies = [
     challenge:
       "As a Salesforce implementation partner, Northward managed metadata across 80+ client orgs simultaneously. Each consultant needed access to specific client orgs without seeing other clients' data. Their previous workflow involved shared credentials and a single deployment server — a compliance nightmare.",
     solution:
-      "Deployed SFDX Platform's multi-user model with per-consultant workspace isolation. Each consultant gets their own sandboxed filesystem with access only to assigned client orgs. The admin console provides the practice lead with visibility across all projects without breaching isolation.",
+      "Deployed DeployOrg's multi-user model with per-consultant workspace isolation. Each consultant gets their own sandboxed filesystem with access only to assigned client orgs. The admin console provides the practice lead with visibility across all projects without breaching isolation.",
     results: [
       { metric: "80+", label: "Client orgs managed from one platform" },
       { metric: "Zero", label: "Cross-client data exposure incidents" },
@@ -116,7 +116,7 @@ const caseStudies = [
     ],
     timeline: "6 weeks pilot with 10 consultants · 4 weeks full rollout",
     quote:
-      "Every other tool we evaluated assumed a single-org model. SFDX Platform understood that consultancies need strict client isolation by design, not as an afterthought.",
+      "Every other tool we evaluated assumed a single-org model. DeployOrg understood that consultancies need strict client isolation by design, not as an afterthought.",
     quotePerson: "David Okafor, Managing Partner",
     tags: ["Consultancy", "Multi-user", "SOC 2"],
   },
@@ -148,7 +148,7 @@ export default function CaseStudies() {
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
                 See how Salesforce teams across industries have cut deployment time,
-                eliminated errors, and reclaimed engineering hours with SFDX Platform.
+                eliminated errors, and reclaimed engineering hours with DeployOrg.
               </p>
             </div>
           </ScrollReveal>
@@ -302,9 +302,7 @@ export default function CaseStudies() {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
-                  href="https://sfdx.duckdns.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="https://app.deployorg.com/register"
                 >
                   <Button variant="hero" size="xl">
                     Start Free <ArrowRight className="ml-1 h-5 w-5" />

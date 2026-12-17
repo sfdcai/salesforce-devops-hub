@@ -102,7 +102,7 @@ const comparisonData = [
 
 const tools = ["sfdx", "changesets", "copado", "gearset", "flosum"] as const;
 const toolLabels: Record<string, string> = {
-  sfdx: "SFDX Platform",
+  sfdx: "DeployOrg",
   changesets: "Change Sets",
   copado: "Copado",
   gearset: "Gearset",
@@ -143,7 +143,7 @@ export default function Comparisons() {
             <div className="max-w-3xl mb-20">
               <span className="font-mono text-xs text-primary mb-4 block">COMPARISONS</span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
-                How SFDX Platform stacks up
+                How DeployOrg stacks up
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 An honest comparison with Change Sets, Copado, Gearset, and Flosum. See where
@@ -203,7 +203,7 @@ export default function Comparisons() {
                 </h2>
                 <p className="text-muted-foreground text-lg leading-relaxed mb-6">
                   A typical deployment cycle — from setup to successful deploy — takes under
-                  30 minutes with SFDX Platform. The same workflow with manual processes or
+                  30 minutes with DeployOrg. The same workflow with manual processes or
                   Change Sets averages 2.5 hours.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -218,7 +218,7 @@ export default function Comparisons() {
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-sm font-semibold">Time per Task (minutes)</span>
                   <div className="flex items-center gap-4 text-xs">
-                    <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-primary" /> SFDX</span>
+                    <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-primary" /> DeployOrg</span>
                     <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-muted-foreground" /> Traditional</span>
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export default function Comparisons() {
                       dataKey="metric"
                       tick={{ fill: "hsl(215 17% 63%)", fontSize: 12, fontFamily: "JetBrains Mono" }}
                     />
-                    <Radar name="SFDX" dataKey="sfdx" stroke="hsl(173 58% 39%)" fill="hsl(173 58% 39% / 0.15)" strokeWidth={2} />
+                    <Radar name="DeployOrg" dataKey="sfdx" stroke="hsl(173 58% 39%)" fill="hsl(173 58% 39% / 0.15)" strokeWidth={2} />
                     <Radar name="Avg Competitor" dataKey="competitors" stroke="hsl(215 17% 50%)" fill="hsl(215 17% 50% / 0.08)" strokeWidth={1.5} />
                   </RadarChart>
                 </ResponsiveContainer>
@@ -284,7 +284,7 @@ export default function Comparisons() {
                   Superior across every dimension
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  SFDX Platform scores significantly higher in speed, visibility, and recovery
+                  DeployOrg scores significantly higher in speed, visibility, and recovery
                   compared to the average competitor. Our CLI transparency and auto-retry
                   capabilities are unmatched in the Salesforce DevOps space.
                 </p>
@@ -313,7 +313,7 @@ export default function Comparisons() {
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
                 Every failed deployment wastes compute. Every full-org retrieval transfers data
-                that didn't need to move. SFDX Platform's precision reduces both.
+                that didn't need to move. DeployOrg's precision reduces both.
               </p>
             </div>
           </ScrollReveal>
@@ -342,7 +342,7 @@ export default function Comparisons() {
               Start with the free tier — no credit card, no commitment. See the difference in your first deploy.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
+              <a href="https://app.deployorg.com/register">
                 <Button variant="hero" size="xl">
                   Start Free <ArrowRight className="ml-1 h-5 w-5" />
                 </Button>

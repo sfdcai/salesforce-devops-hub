@@ -1,367 +1,271 @@
 import { PageLayout } from "@/components/PageLayout";
-import { ScrollReveal } from "@/components/ScrollReveal";
 import { Testimonials } from "@/components/Testimonials";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
+  ArrowLeftRight,
   ArrowRight,
-  Shield,
-  Zap,
-  GitCompare,
-  Layers,
-  Terminal,
-  BarChart3,
-  Clock,
-  Users,
   CheckCircle2,
+  Database,
+  GitCompare,
+  Plug,
+  Rocket,
+  ShieldCheck,
+  Terminal,
 } from "lucide-react";
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 
-const timeData = [
-  { month: "Jan", manual: 48, sfdx: 12 },
-  { month: "Feb", manual: 52, sfdx: 11 },
-  { month: "Mar", manual: 45, sfdx: 9 },
-  { month: "Apr", manual: 56, sfdx: 10 },
-  { month: "May", manual: 62, sfdx: 8 },
-  { month: "Jun", manual: 58, sfdx: 7 },
-];
-
-const features = [
+const STAGES = [
   {
-    icon: Layers,
-    title: "Manifest Generation",
-    desc: "Generate package.xml directly from org metadata. Edit inline, save instantly.",
+    icon: Plug,
+    badgeClass: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+    title: "Connect",
+    text: "Register sandboxes and production orgs with an SFDX auth URL. Health, API version, and org type are verified and cached.",
   },
   {
-    icon: Zap,
-    title: "Chunked Retrieval",
-    desc: "Split manifests per metadata type. Track success and failure for every chunk.",
+    icon: Database,
+    badgeClass: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    title: "Retrieve",
+    text: "Generate or paste package.xml per org, validate against the CLI and target org, and retrieve in chunked streams.",
   },
   {
-    icon: GitCompare,
-    title: "Diff & Delta",
-    desc: "Compare source vs destination. Filter by status. Build delta packages from selections.",
+    icon: ArrowLeftRight,
+    badgeClass: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    title: "Compare",
+    text: "File-level diff across workspaces, a real profile & permission set parity matrix, and a curated delta manifest.",
   },
   {
-    icon: Terminal,
-    title: "CLI Transparency",
-    desc: "Every sf CLI command runs visibly. Full output in a dedicated console panel.",
-  },
-  {
-    icon: Shield,
-    title: "Workspace Isolation",
-    desc: "Each user gets a sandboxed filesystem. No cross-tenant data access, ever.",
-  },
-  {
-    icon: BarChart3,
-    title: "Deploy with Auto-Retry",
-    desc: "Deploy delta packages with optional tests. Auto-retry removes failing components.",
+    icon: Rocket,
+    badgeClass: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    title: "Deploy",
+    text: "Pre-flight checks, tiered deploys that isolate failing components and retry, validation runs, and rollback snapshots.",
   },
 ];
 
-const stats = [
-  { value: "73%", label: "Faster deployments" },
-  { value: "4.2x", label: "More deploys per week" },
-  { value: "89%", label: "Fewer deployment errors" },
-  { value: "<6min", label: "Avg. time to green" },
+const METRICS = [
+  { value: "4-Stage", label: "Release Pipeline", sub: "Connect → Retrieve → Compare → Deploy", tone: "text-sky-400" },
+  { value: "Zero", label: "Metadata Egress", sub: "Self-hosted sf CLI execution", tone: "text-emerald-400" },
+  { value: "Tiered", label: "Auto-Retry Engine", sub: "Isolates & drops failing components", tone: "text-sky-400" },
+  { value: "SHA-256", label: "Rollback Snapshots", sub: "Every delta & run archived", tone: "text-emerald-400" },
 ];
 
-const trustedBy = [
-  "Enterprise SF Teams",
-  "ISV Partners",
-  "DevOps Engineers",
-  "Release Managers",
-  "Consultancies",
+const STREAM_LOGS = [
+  { time: "14:22:01", tag: "AUTH", tone: "text-sky-400", msg: "Verified OAuth session uat-sandbox (v62.0) -> prod-eu (v62.0)" },
+  { time: "14:22:04", tag: "RETR", tone: "text-teal-400", msg: "Retrieved 142 components from package.xml in 2 chunks (3.1s)" },
+  { time: "14:22:07", tag: "DIFF", tone: "text-indigo-400", msg: "Delta built: +18 ApexClass, ~4 Profile, -2 PermissionSet" },
+  { time: "14:22:10", tag: "PREF", tone: "text-amber-400", msg: "Sanitized 3 user-specific references & validated test levels" },
+  { time: "14:22:16", tag: "DEPL", tone: "text-emerald-400", msg: "Deploy 0Af8d000019xK2Q succeeded (RunLocalTests: 48/48 passed)" },
+];
+
+const DIFF_LINES = [
+  { sign: " ", text: '<Profile xmlns="http://soap.sforce.com/2006/04/metadata">', cls: "text-slate-400" },
+  { sign: " ", text: "  <fieldPermissions>", cls: "text-slate-400" },
+  { sign: "-", text: "    <editable>false</editable>", cls: "bg-rose-500/15 text-rose-400" },
+  { sign: "+", text: "    <editable>true</editable>", cls: "bg-emerald-500/15 text-emerald-400" },
+  { sign: " ", text: "    <field>Account.SLA_Tier__c</field>", cls: "text-slate-200" },
+  { sign: " ", text: "  </fieldPermissions>", cls: "text-slate-400" },
+  { sign: "+", text: "  <classAccesses><apexClass>BillingSyncSvc</apexClass><enabled>true</enabled></classAccesses>", cls: "bg-emerald-500/15 text-emerald-400" },
 ];
 
 export default function Index() {
   return (
     <PageLayout>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.08),transparent_60%)]" />
-        <div className="container relative py-24 md:py-40">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <ScrollReveal>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border bg-surface text-xs font-mono text-primary mb-6">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                  v2.0 — Now with multi-tenant isolation
+      {/* Split Hero with Architectural Dot Matrix & Live Metadata Diff Card */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              "radial-gradient(1px 1px at 50% 50%, hsl(var(--border)) 1px, transparent 1.5px), radial-gradient(72rem 34rem at 50% -8%, hsl(var(--primary) / 0.08), transparent 65%)",
+            backgroundSize: "24px 24px, 100% 100%",
+          }}
+        />
+        <div className="container relative grid items-center gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>Self-hosted</span>
+              <span className="text-border">·</span>
+              <span className="font-mono text-[11px]">sf CLI v2</span>
+              <span className="text-border">·</span>
+              <span>Zero metadata egress</span>
+            </div>
+
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight leading-[1.08] text-foreground sm:text-5xl">
+              Ship Salesforce metadata <span className="text-primary">without the guesswork</span>.
+            </h1>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Connect two orgs, retrieve only what matters, inspect real profile and XML diffs, and deploy a curated delta — with every run logged and recoverable.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://app.deployorg.com/register">
+                <Button size="lg">
+                  Create an account
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Button>
+              </a>
+              <a href="https://app.deployorg.com/login?next=%2Fapp">
+                <Button size="lg" variant="outline">
+                  Sign in
+                </Button>
+              </a>
+              <a href="https://app.deployorg.com/guide">
+                <Button size="lg" variant="ghost">
+                  Read the guide
+                </Button>
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Metadata Diff Preview Card */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] text-slate-200 shadow-xl">
+              <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+                  <span className="ml-2 font-mono text-[11px] text-slate-400">Admin.profile-meta.xml</span>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-400">
+                  <GitCompare className="h-3 w-3" /> DELTA READY
                 </span>
-              </ScrollReveal>
-
-              <ScrollReveal delay={100}>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
-                  Deploy metadata{" "}
-                  <span className="text-gradient">with precision</span>
-                </h1>
-              </ScrollReveal>
-
-              <ScrollReveal delay={200}>
-                <p className="text-lg text-muted-foreground max-w-lg leading-relaxed mb-8">
-                  The complete Salesforce DevOps toolkit. Generate manifests, retrieve metadata,
-                  compare orgs, build delta packages, and deploy — all from one guided workflow.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal delay={300}>
-                <div className="flex flex-wrap gap-4">
-                  <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
-                    <Button variant="hero" size="xl">
-                      Start Free <ArrowRight className="ml-1 h-5 w-5" />
-                    </Button>
-                  </a>
-                  <Link to="/features">
-                    <Button variant="hero-outline" size="xl">
-                      See How It Works
-                    </Button>
-                  </Link>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Terminal mock */}
-            <ScrollReveal delay={400} direction="right">
-              <div className="rounded-lg border border-border bg-card overflow-hidden border-glow">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-surface-alt">
-                  <div className="h-3 w-3 rounded-full bg-destructive/60" />
-                  <div className="h-3 w-3 rounded-full bg-warning/60" />
-                  <div className="h-3 w-3 rounded-full bg-success/60" />
-                  <span className="ml-2 text-xs font-mono text-muted-foreground">sfdx-deploy.sh</span>
-                </div>
-                <div className="p-5 font-mono text-sm leading-7 text-muted-foreground">
-                  <div><span className="text-primary">$</span> sf project retrieve start --manifest source/package.xml</div>
-                  <div className="text-success">✓ Retrieved 47 metadata types in 3.2s</div>
-                  <div className="mt-2"><span className="text-primary">$</span> sfdx diff --source prod --target staging</div>
-                  <div className="text-accent">△ 23 changed · 8 added · 2 removed</div>
-                  <div className="mt-2"><span className="text-primary">$</span> sfdx deploy --delta --test-level RunLocalTests</div>
-                  <div className="text-success">✓ Deployment complete — 31 components, 0 errors</div>
-                  <div className="mt-2"><span className="text-primary">$</span> <span className="animate-pulse">▊</span></div>
-                </div>
               </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-y border-border bg-surface/50">
-        <div className="container py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <ScrollReveal key={stat.label} delay={i * 80}>
-                <div className="text-center md:text-left">
-                  <div className="text-3xl md:text-4xl font-bold text-primary font-mono">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="py-24 md:py-32">
-        <div className="container">
-          <ScrollReveal>
-            <div className="max-w-2xl mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                Everything you need to ship Salesforce changes
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                From manifest to deployment, every step is guided, transparent, and recoverable.
-              </p>
+              <div className="space-y-1 p-4 font-mono text-xs leading-6">
+                {DIFF_LINES.map((line, idx) => (
+                  <div key={idx} className={`flex gap-3 rounded px-2 py-0.5 ${line.cls}`}>
+                    <span className="w-3 shrink-0 select-none opacity-75">{line.sign}</span>
+                    <span className="truncate">{line.text}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-800 bg-[#0b1220] px-4 py-2.5 font-mono text-[11px] text-slate-400">
+                <span>uat-sandbox → prod-eu</span>
+                <span className="text-sky-400">14 components staged</span>
+              </div>
             </div>
-          </ScrollReveal>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <ScrollReveal key={f.title} delay={i * 80}>
-                <div className="group p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all duration-300">
-                  <f.icon className="h-10 w-10 text-primary mb-4" strokeWidth={1.5} />
-                  <h3 className="text-lg font-semibold mb-2">{f.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Time Savings Chart */}
-      <section className="py-24 md:py-32 border-y border-border bg-surface/30">
-        <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <ScrollReveal>
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                  Hours saved, every sprint
-                </h2>
-                <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                  Teams using SFDX Platform cut deployment time by 73% compared to manual
-                  changeset workflows. That's hours back every week for actual development.
-                </p>
-                <div className="space-y-3">
-                  {["Automated chunked retrieval", "One-click delta builds", "Auto-retry on failures", "Audit trail for every deploy"].map((item) => (
-                    <div key={item} className="flex items-center gap-3 text-sm">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                      <span className="text-muted-foreground">{item}</span>
+      {/* Dark Proof / Metrics Strip */}
+      <section className="border-b border-slate-800 bg-[#0b1220] py-8 text-slate-100">
+        <div className="container grid grid-cols-2 gap-6 text-center md:grid-cols-4">
+          {METRICS.map((m) => (
+            <div key={m.label} className="space-y-1">
+              <div className={`font-mono text-2xl font-extrabold tracking-tight sm:text-3xl ${m.tone}`}>{m.value}</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-slate-100">{m.label}</div>
+              <div className="text-[11px] text-slate-400">{m.sub}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pipeline Stages + Live sf CLI Stream */}
+      <section className="border-b border-border bg-muted/40 py-14 sm:py-16">
+        <div className="container grid items-start gap-10 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-6">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-widest text-primary">Release Workflow</div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              One screen per stage. Zero spreadsheet manifests.
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Every stage is deterministic, observable, and backed by your local Salesforce CLI binary.
+            </p>
+            <div className="mt-6 space-y-3 pt-2">
+              {STAGES.map((s, i) => (
+                <div key={s.title} className="flex items-start gap-3.5 rounded-xl border border-border bg-card p-4 shadow-sm">
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${s.badgeClass}`}>
+                    <s.icon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-foreground">{s.title}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200} direction="right">
-              <div className="rounded-lg border border-border bg-card p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-sm font-semibold">Deployment Hours / Month</span>
-                  <div className="flex items-center gap-4 text-xs">
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-muted-foreground" /> Manual
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-primary" /> SFDX Platform
-                    </span>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.text}</p>
                   </div>
                 </div>
-                <ResponsiveContainer width="100%" height={280}>
-                  <AreaChart data={timeData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(215 19% 20%)" />
-                    <XAxis
-                      dataKey="month"
-                      tick={{ fill: "hsl(215 17% 63%)", fontSize: 12, fontFamily: "JetBrains Mono" }}
-                      axisLine={{ stroke: "hsl(215 19% 27%)" }}
-                    />
-                    <YAxis
-                      tick={{ fill: "hsl(215 17% 63%)", fontSize: 12, fontFamily: "JetBrains Mono" }}
-                      axisLine={{ stroke: "hsl(215 19% 27%)" }}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(217 33% 10%)",
-                        border: "1px solid hsl(215 19% 27%)",
-                        borderRadius: "6px",
-                        fontSize: 12,
-                        fontFamily: "JetBrains Mono",
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="manual"
-                      stroke="hsl(215 17% 63%)"
-                      fill="hsl(215 17% 63% / 0.1)"
-                      strokeWidth={2}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="sfdx"
-                      stroke="hsl(173 58% 39%)"
-                      fill="hsl(173 58% 39% / 0.1)"
-                      strokeWidth={2}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Workflow */}
-      <section className="py-24 md:py-32">
-        <div className="container">
-          <ScrollReveal>
-            <div className="max-w-2xl mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                Five steps. Zero guesswork.
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                A linear workflow that mirrors how experienced Salesforce DevOps engineers
-                actually work — just faster and with a safety net.
-              </p>
+              ))}
             </div>
-          </ScrollReveal>
+          </div>
 
-          <div className="grid md:grid-cols-5 gap-4">
-            {[
-              { step: "01", title: "Connect", desc: "Paste sfdxAuthUrl for source and destination orgs" },
-              { step: "02", title: "Generate", desc: "Auto-generate package.xml from org metadata" },
-              { step: "03", title: "Retrieve", desc: "Chunked retrieval with per-type status tracking" },
-              { step: "04", title: "Compare", desc: "Visual diff with Added, Changed, Removed filters" },
-              { step: "05", title: "Deploy", desc: "Delta deploy with tests and auto-retry" },
-            ].map((item, i) => (
-              <ScrollReveal key={item.step} delay={i * 100}>
-                <div className="p-5 rounded-lg border border-border bg-card group hover:border-primary/50 transition-all duration-300 h-full">
-                  <span className="font-mono text-xs text-primary">{item.step}</span>
-                  <h3 className="text-base font-semibold mt-2 mb-2">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+          <div className="lg:col-span-6 lg:pt-6">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] text-slate-200 shadow-xl">
+              <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+                <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+                  <Terminal className="h-3.5 w-3.5 text-sky-400" />
+                  <span>deployorg-pipeline-run.log</span>
                 </div>
-              </ScrollReveal>
-            ))}
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-400">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  STREAMING
+                </span>
+              </div>
+              <div className="space-y-2.5 p-4 font-mono text-xs">
+                {STREAM_LOGS.map((row) => (
+                  <div key={row.time} className="flex items-start gap-2.5 leading-relaxed">
+                    <span className="shrink-0 text-slate-500">{row.time}</span>
+                    <span className={`w-12 shrink-0 font-semibold ${row.tone}`}>[{row.tag}]</span>
+                    <span className="text-slate-200">{row.msg}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-slate-800 px-4 py-3 text-xs text-slate-400">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Full job record, structured events, and rollback bundle persisted.</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4">
+              <div className="text-xs text-muted-foreground">
+                <span className="font-semibold text-foreground">Want to see all capabilities?</span> Explore the full feature breakdown or read our release guides.
+              </div>
+              <Link to="/features" className="shrink-0 text-xs font-semibold text-primary hover:underline">
+                Explore features →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Trust Bar */}
-      <section className="py-16 border-y border-border bg-surface/30">
-        <div className="container">
-          <ScrollReveal>
-            <p className="text-center text-sm text-muted-foreground mb-8">Trusted by Salesforce professionals worldwide</p>
-          </ScrollReveal>
-          <div className="flex flex-wrap justify-center gap-6 md:gap-12">
-            {trustedBy.map((name, i) => (
-              <ScrollReveal key={name} delay={i * 60}>
-                <div className="flex items-center gap-2 text-muted-foreground/60">
-                  <Users className="h-4 w-4" />
-                  <span className="text-sm font-medium">{name}</span>
-                </div>
-              </ScrollReveal>
-            ))}
+      {/* Engineering Guarantees */}
+      <section className="container py-14 sm:py-16">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <ShieldCheck className="h-4 w-4 text-primary" />
+              Deployment nuances handled
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Tiered deploys, dependency resolution, user-reference sanitising, destructive-change gates, production confirmation, and test-level rules per metadata type.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Database className="h-4 w-4 text-primary" />
+              Multi-user and multi-tenant
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Isolated workspaces per user, roles for company and platform admins, feature flags, plan limits, and a tamper-evident audit trail.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Terminal className="h-4 w-4 text-primary" />
+              Observable end-to-end
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Every retrieve, comparison, and deploy writes a job record, structured events, and a live log stream you can follow or export anytime.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
       <Testimonials />
-
-      {/* CTA */}
-      <section className="py-24 md:py-32">
-        <div className="container">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">
-                Stop deploying blind.<br />
-                <span className="text-gradient">Start deploying with precision.</span>
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
-                Join teams who have cut their Salesforce deployment time in half.
-                Free tier available — no credit card required.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
-                  <Button variant="hero" size="xl">
-                    Get Started Free <ArrowRight className="ml-1 h-5 w-5" />
-                  </Button>
-                </a>
-                <Link to="/comparisons">
-                  <Button variant="hero-outline" size="xl">
-                    Compare Tools
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
     </PageLayout>
   );
 }

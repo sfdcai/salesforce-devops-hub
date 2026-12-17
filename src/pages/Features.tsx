@@ -43,8 +43,20 @@ const featureSections = [
       {
         icon: BarChart3,
         title: "Deploy with Auto-Retry",
-        desc: "Deploy your delta package with configurable test levels. If components fail, SFDX auto-removes them and retries — no manual intervention required.",
+        desc: "Deploy your delta package with configurable test levels. If components fail, DeployOrg auto-removes them and retries — no manual intervention required.",
         details: ["Check-only validation mode", "RunLocalTests / RunAllTests", "Auto-retry removes failing components", "Full deployment log"],
+      },
+      {
+        icon: RotateCcw,
+        title: "SHA-256 Rollback Snapshots",
+        desc: "Every production deployment automatically snapshots the target org's prior metadata state so you can recover in one click if a release regresses.",
+        details: ["Pre-deploy target backup", "Integrity-hashed bundles", "Instant rollback manifest"],
+      },
+      {
+        icon: Shield,
+        title: "Profile Parity & Pre-Flight Sanitization",
+        desc: "Compare Field-Level Security and Object Permissions in a structured matrix, and automatically strip sandbox-specific user references before deploy.",
+        details: ["Profile & PermSet parity matrix", "User-reference sanitization", "Destructive-change & Prod gates"],
       },
     ],
   },
@@ -159,7 +171,7 @@ export default function Features() {
           {/* CTA */}
           <ScrollReveal>
             <div className="text-center mt-16">
-              <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
+              <a href="https://app.deployorg.com/register">
                 <Button variant="hero" size="xl">
                   Try It Free <ArrowRight className="ml-1 h-5 w-5" />
                 </Button>

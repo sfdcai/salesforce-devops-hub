@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Migrating Off Change Sets to Deterministic Releases">
+  <rect width="960" height="420" rx="16" fill="#0b1220"/>
+  <rect x="1" y="1" width="958" height="418" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Migrating Off Change Sets to Deterministic Releases</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">4-STAGE PIPELINE • Connect → Chunked Retrieve → Diff &amp; Delta → Validated Deploy</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#1e293b" stroke-width="1"/>
+  
+  <rect x="40" y="135" width="190" height="120" rx="12" fill="#0f172a" stroke="#0d9488" stroke-width="2"/>
+  <text x="60" y="168" fill="#2dd4bf" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">01 CONNECT</text>
+  <text x="60" y="196" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15" font-weight="700">SFDX Auth URL</text>
+  <text x="60" y="222" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">UAT &amp; Prod API v62.0</text>
+
+  <path d="M235 195 L265 195" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="270" y="135" width="190" height="120" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="2"/>
+  <text x="290" y="168" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">02 RETRIEVE</text>
+  <text x="290" y="196" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15" font-weight="700">Chunked Pull</text>
+  <text x="290" y="222" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Per-type manifests</text>
+
+  <path d="M465 195 L495 195" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="500" y="135" width="190" height="120" rx="12" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+  <text x="520" y="168" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">03 COMPARE</text>
+  <text x="520" y="196" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15" font-weight="700">Delta Builder</text>
+  <text x="520" y="222" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Added &amp; Changed only</text>
+
+  <path d="M695 195 L725 195" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="730" y="135" width="190" height="120" rx="12" fill="#0f172a" stroke="#059669" stroke-width="2"/>
+  <text x="750" y="168" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">04 DEPLOY</text>
+  <text x="750" y="196" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15" font-weight="700">Auto-Retry + Log</text>
+  <text x="750" y="222" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">SHA-256 Rollback</text>
+
+  <rect x="40" y="290" width="880" height="75" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="65" y="322" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">RESULT: 48 min manual Change Set → 12 min validated delta pipeline</text>
+  <text x="65" y="346" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Every run writes an immutable job record, diff report, and rollback bundle.</text>
+
+</svg>

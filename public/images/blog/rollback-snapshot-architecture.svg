@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="SHA-256 Pre-Deploy Rollback Snapshots">
+  <rect width="960" height="420" rx="16" fill="#0b1220"/>
+  <rect x="1" y="1" width="958" height="418" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="48" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">SHA-256 Pre-Deploy Rollback Snapshots</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">TARGET ORG STATE CAPTURED BEFORE EVERY PRODUCTION WRITE</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#1e293b" stroke-width="1"/>
+  
+  <rect x="40" y="130" width="270" height="220" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="2"/>
+  <text x="60" y="165" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">1. PRE-DEPLOY SNAPSHOT</text>
+  <text x="60" y="195" fill="#f8fafc" font-family="Inter,sans-serif" font-size="16" font-weight="700">Target Baseline</text>
+  <text x="60" y="228" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">sha256: 9f84c2e1...a73b</text>
+  <text x="60" y="255" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Retrieves matching Prod</text>
+  <text x="60" y="275" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">components before overwrite.</text>
+
+  <rect x="345" y="130" width="270" height="220" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="365" y="165" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">2. PRODUCTION DEPLOY</text>
+  <text x="365" y="195" fill="#f8fafc" font-family="Inter,sans-serif" font-size="16" font-weight="700">Delta Applied</text>
+  <text x="365" y="228" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="11">Job #1048 • prod-eu</text>
+  <text x="365" y="255" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Smoke test detects regression</text>
+  <text x="365" y="275" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">in Flow routing rule.</text>
+
+  <rect x="650" y="130" width="270" height="220" rx="12" fill="#0f172a" stroke="#059669" stroke-width="2"/>
+  <text x="670" y="165" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">3. ONE-CLICK ROLLBACK</text>
+  <text x="670" y="195" fill="#f8fafc" font-family="Inter,sans-serif" font-size="16" font-weight="700">Exact Prior State</text>
+  <text x="670" y="228" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="11">Verified against 9f84c2e1</text>
+  <text x="670" y="255" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Redeploys archived snapshot</text>
+  <text x="670" y="275" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">with full audit trail.</text>
+
+</svg>

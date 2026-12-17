@@ -42,7 +42,7 @@ const officialThemes = [
     colors: [
       { name: "Canvas BG", hex: "#1b202c", role: "Soft dim midnight canvas", text: "text-white", bg: "bg-slate-900" },
       { name: "Card Surface", hex: "#232a3a", role: "Elevated charcoal slate", text: "text-white", bg: "bg-slate-800" },
-      { name: "Primary Violet", hex: "#818cf8", role: "Pastel neon key actions", text: "text-slate-950", bg: "bg-indigo-400" },
+      { name: "Sky Cobalt", hex: "#38bdf8", role: "Pastel neon key actions", text: "text-slate-950", bg: "bg-sky-400" },
       { name: "Muted Line", hex: "#353f56", role: "Low-contrast border line", text: "text-slate-300", bg: "bg-slate-700" },
       { name: "Soft White Ink", hex: "#f1f5f9", role: "Non-glare headings & text", text: "text-slate-950", bg: "bg-slate-100" },
     ]
@@ -94,7 +94,7 @@ export default function BrandGuidelines() {
                 OFFICIAL DESIGN SYSTEM & BRAND TOKENS
               </span>
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground">
-                SFDX DevOps Platform Brand Guidelines
+                DeployOrg Brand Guidelines
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Visual standards, subtle pastel palettes, typography tokens, and design principles engineered by Amit Bhardwaj for specialized enterprise Salesforce tooling.
@@ -121,7 +121,7 @@ export default function BrandGuidelines() {
                     <span className="font-mono text-2xl font-extrabold text-primary-foreground tracking-tight">SF</span>
                   </div>
                   <div>
-                    <span className="text-xl font-bold tracking-tight text-foreground">SFDX DevOps Platform</span>
+                    <span className="text-xl font-bold tracking-tight text-foreground">DeployOrg</span>
                     <p className="text-xs text-muted-foreground mt-1">Official Monogram & Wordmark Lockup</p>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export default function BrandGuidelines() {
                 Specialized Pro access is currently 100% free during the preview showcase. Try chunked retrieval, manifest generation, and delta deployments right now.
               </p>
               <div className="flex justify-center gap-4">
-                <a href="/app?mode=register">
+                <a href="https://app.deployorg.com/register">
                   <Button size="xl" className="font-semibold">
                     Launch Specialized Suite Free <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>

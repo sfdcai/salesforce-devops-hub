@@ -10,7 +10,7 @@ const plans = [
     period: "forever",
     desc: "Get started with Salesforce DevOps fundamentals.",
     cta: "Start Free",
-    href: "https://sfdx.duckdns.org",
+    href: "/app?mode=register",
     highlight: false,
     features: [
       { label: "1 project", included: true },
@@ -26,12 +26,12 @@ const plans = [
     ],
   },
   {
-    name: "Pro",
-    price: "$49",
-    period: "per month",
-    desc: "For teams shipping regularly across multiple orgs.",
-    cta: "Get Pro",
-    href: "https://sfdx.duckdns.org",
+    name: "Pro (Specialized Suite)",
+    price: "$0",
+    period: "free presentation access",
+    desc: "Full specialized DevOps & automation suite for architects and teams. 100% free during presentation launch.",
+    cta: "Get Pro Free",
+    href: "/app?mode=register",
     highlight: true,
     features: [
       { label: "20 projects", included: true },
@@ -52,7 +52,7 @@ const plans = [
     period: "contact sales",
     desc: "Unlimited scale with SLA, RBAC, and audit logs.",
     cta: "Contact Sales",
-    href: "mailto:sales@sfdx.duckdns.org",
+    href: "mailto:contact@amitbhardwaj.co.uk",
     highlight: false,
     features: [
       { label: "Unlimited projects", included: true },
@@ -97,7 +97,7 @@ export default function Pricing() {
                   }`}
                 >
                   {plan.highlight && (
-                    <span className="inline-block text-xs font-mono text-primary mb-3">MOST POPULAR</span>
+                    <span className="inline-block text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold mb-3">SPECIAL LAUNCH OFFER • 100% FREE</span>
                   )}
                   <h3 className="text-xl font-semibold mb-1">{plan.name}</h3>
                   <div className="flex items-baseline gap-1 mb-2">
@@ -121,7 +121,7 @@ export default function Pricing() {
                     ))}
                   </ul>
 
-                  <a href={plan.href} target="_blank" rel="noopener noreferrer">
+                  <a href={plan.href}>
                     <Button
                       variant={plan.highlight ? "default" : "outline"}
                       className="w-full"

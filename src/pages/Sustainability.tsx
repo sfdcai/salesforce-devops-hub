@@ -110,7 +110,7 @@ export default function Sustainability() {
             <ScrollReveal delay={200}>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
                 Every failed deployment burns compute. Every manual retry wastes energy.
-                SFDX Platform reduces deployment waste by automating what shouldn't be manual
+                DeployOrg reduces deployment waste by automating what shouldn't be manual
                 — and doing it right the first time.
               </p>
             </ScrollReveal>
@@ -145,7 +145,7 @@ export default function Sustainability() {
                 How we reduce deployment waste
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Every optimization in SFDX Platform has a direct environmental benefit.
+                Every optimization in DeployOrg has a direct environmental benefit.
                 Less compute, less energy, less waste.
               </p>
             </div>
@@ -186,7 +186,7 @@ export default function Sustainability() {
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <span className="h-3 w-3 rounded-sm bg-success shrink-0" />
-                    <span className="text-muted-foreground">SFDX Platform automated — 285 API calls/month</span>
+                    <span className="text-muted-foreground">DeployOrg automated — 285 API calls/month</span>
                   </div>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export default function Sustainability() {
                         <Cell key={i} fill="hsl(0 72% 51% / 0.6)" />
                       ))}
                     </Bar>
-                    <Bar dataKey="sfdx" name="SFDX Platform" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="sfdx" name="DeployOrg" radius={[4, 4, 0, 0]}>
                       {wasteData.map((_, i) => (
                         <Cell key={i} fill="hsl(142 71% 45%)" />
                       ))}
@@ -250,7 +250,7 @@ export default function Sustainability() {
                   When deployments fail and retry manually, the compute cost doubles or triples.
                 </p>
                 <p>
-                  SFDX Platform can't fix cloud computing's energy footprint on its own. But we can
+                  DeployOrg can't fix cloud computing's energy footprint on its own. But we can
                   make sure that every Salesforce deployment is as efficient as possible — deploying
                   only what changed, retrieving only what's needed, and retrying intelligently instead
                   of brute-force.
@@ -295,7 +295,7 @@ export default function Sustainability() {
                 Start with the free tier. See how much compute you save in your first week.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="https://sfdx.duckdns.org" target="_blank" rel="noopener noreferrer">
+                <a href="https://app.deployorg.com/register">
                   <Button variant="hero" size="xl">
                     Start Free <ArrowRight className="ml-1 h-5 w-5" />
                   </Button>
