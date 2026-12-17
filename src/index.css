@@ -5,106 +5,75 @@
 @tailwind utilities;
 
 @layer base {
-  /* Day Mode: Precision Cobalt */
+  /* Exact Precision Cobalt tokens synced from app.deployorg.com (globals.css) */
   :root,
   [data-theme="light"] {
     color-scheme: light;
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 0 0% 100%;          /* rgb(255 255 255) --c-canvas */
+    --foreground: 222 47% 11%;        /* rgb(15 23 42)    --c-ink */
 
-    --card: 0 0% 100%;
+    --card: 0 0% 100%;                /* rgb(255 255 255) --c-surface */
     --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 199 89% 40%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 199 98% 39%;           /* rgb(2 132 199)   --c-accent */
+    --primary-foreground: 0 0% 100%;  /* rgb(255 255 255) --c-accent-fg */
 
-    --secondary: 210 40% 96%;
+    --secondary: 210 40% 98%;         /* rgb(248 250 252) --c-surface-2 */
     --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 42%;
+    --muted: 210 40% 96%;             /* rgb(241 245 249) --c-surface-hover */
+    --muted-foreground: 215 19% 35%;  /* rgb(71 85 105)   --c-ink-2 */
 
-    --accent: 199 89% 48%;
+    --accent: 199 98% 39%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 347 77% 50%;
+    --destructive: 347 77% 50%;       /* rgb(225 29 72)   --c-danger */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
+    --border: 214 32% 91%;            /* rgb(226 232 240) --c-line */
     --input: 214 32% 91%;
-    --ring: 199 89% 40%;
+    --ring: 199 98% 39%;
 
     --radius: 0.5rem;
-
-    --surface: 0 0% 100%;
-    --surface-alt: 210 40% 98%;
-    --text-primary: 222 47% 11%;
-    --text-secondary: 215 16% 42%;
-    --success: 160 84% 35%;
-    --warning: 38 92% 45%;
-
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 199 89% 40%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 199 89% 40%;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.12);
   }
 
-  /* Night Mode: Obsidian Precision Cobalt */
   [data-theme="dark"],
   .dark {
     color-scheme: dark;
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    --background: 222 41% 6%;         /* rgb(9 13 22)     --c-canvas */
+    --foreground: 210 40% 98%;        /* rgb(248 250 252) --c-ink */
 
-    --card: 222 47% 10%;
+    --card: 222 47% 11%;              /* rgb(15 23 42)    --c-surface */
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 10%;
+    --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 199 89% 56%;
-    --primary-foreground: 222 47% 8%;
+    --primary: 198 93% 60%;           /* rgb(56 189 248)  --c-accent */
+    --primary-foreground: 196 80% 16%;/* rgb(8 47 73)     --c-accent-fg */
 
-    --secondary: 217 33% 16%;
+    --secondary: 222 42% 15%;         /* rgb(22 31 54)    --c-surface-2 */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217 33% 16%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 217 33% 17%;             /* rgb(30 41 59)    --c-surface-hover */
+    --muted-foreground: 215 20% 65%;  /* rgb(148 163 184) --c-ink-2 */
 
-    --accent: 199 89% 60%;
-    --accent-foreground: 222 47% 8%;
+    --accent: 198 93% 60%;
+    --accent-foreground: 196 80% 16%;
 
-    --destructive: 350 89% 62%;
+    --destructive: 350 95% 71%;       /* rgb(251 113 133) --c-danger */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 199 89% 56%;
+    --border: 217 33% 17%;            /* rgb(30 41 59)    --c-line */
+    --input: 217 33% 17%;
+    --ring: 198 93% 60%;
 
     --radius: 0.5rem;
-
-    --surface: 222 47% 10%;
-    --surface-alt: 217 33% 15%;
-    --text-primary: 210 40% 98%;
-    --text-secondary: 215 20% 65%;
-    --success: 160 84% 45%;
-    --warning: 38 92% 55%;
-
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 199 89% 56%;
-    --sidebar-primary-foreground: 222 47% 8%;
-    --sidebar-accent: 217 33% 16%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 18%;
-    --sidebar-ring: 199 89% 56%;
+    --shadow-card: none;
   }
 }
 
@@ -116,9 +85,19 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h3, h4, h5, h6 {
     text-wrap: balance;
     overflow-wrap: break-word;
   }
@@ -131,19 +110,15 @@
 
 @layer utilities {
   .font-mono {
-    font-family: "JetBrains Mono", monospace;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
   }
 
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
-  }
-
-  .border-glow {
-    box-shadow: 0 0 0 1px hsl(var(--border)), 0 0 20px -5px hsl(var(--primary) / 0.15);
-  }
-
-  .border-glow-hover {
-    box-shadow: 0 0 0 1px hsl(var(--primary)), 0 0 30px -5px hsl(var(--primary) / 0.3);
   }
 
   .surface-glass {
