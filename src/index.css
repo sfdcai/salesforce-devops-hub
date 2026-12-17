@@ -1,76 +1,76 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Exact Precision Cobalt tokens synced from app.deployorg.com (globals.css) */
+  /* Exact Indigo / Light-Purple tokens copied from app.deployorg.com (757cfe9968 globals.css) */
   :root,
   [data-theme="light"] {
     color-scheme: light;
-    --background: 0 0% 100%;          /* rgb(255 255 255) --c-canvas */
-    --foreground: 222 47% 11%;        /* rgb(15 23 42)    --c-ink */
+    --background: 223 41% 97%;        /* rgb(243 245 250) --c-canvas */
+    --foreground: 221 39% 11%;        /* rgb(17 24 39)    --c-ink */
 
     --card: 0 0% 100%;                /* rgb(255 255 255) --c-surface */
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 221 39% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 221 39% 11%;
 
-    --primary: 199 98% 39%;           /* rgb(2 132 199)   --c-accent */
+    --primary: 243 75% 59%;           /* rgb(79 70 229)   --c-accent (Indigo) */
     --primary-foreground: 0 0% 100%;  /* rgb(255 255 255) --c-accent-fg */
 
-    --secondary: 210 40% 98%;         /* rgb(248 250 252) --c-surface-2 */
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 222 38% 95%;         /* rgb(238 241 248) --c-surface-2 */
+    --secondary-foreground: 221 39% 11%;
 
-    --muted: 210 40% 96%;             /* rgb(241 245 249) --c-surface-hover */
-    --muted-foreground: 215 19% 35%;  /* rgb(71 85 105)   --c-ink-2 */
+    --muted: 220 33% 92%;             /* rgb(226 231 241) --c-surface-hover */
+    --muted-foreground: 222 20% 32%;  /* rgb(65 75 99)    --c-ink-2 */
 
-    --accent: 199 98% 39%;
+    --accent: 243 75% 59%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 347 77% 50%;       /* rgb(225 29 72)   --c-danger */
+    --destructive: 345 83% 41%;       /* rgb(190 18 60)   --c-danger */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;            /* rgb(226 232 240) --c-line */
-    --input: 214 32% 91%;
-    --ring: 199 98% 39%;
+    --border: 221 31% 90%;            /* rgb(222 227 238) --c-line */
+    --input: 221 31% 90%;
+    --ring: 243 75% 59%;
 
     --radius: 0.5rem;
-    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+    --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.05), 0 6px 20px -6px rgba(17, 24, 39, 0.12);
   }
 
   [data-theme="dark"],
   .dark {
     color-scheme: dark;
-    --background: 222 41% 6%;         /* rgb(9 13 22)     --c-canvas */
-    --foreground: 210 40% 98%;        /* rgb(248 250 252) --c-ink */
+    --background: 227 41% 7%;         /* rgb(10 13 24)    --c-canvas */
+    --foreground: 223 45% 96%;        /* rgb(240 243 250) --c-ink */
 
-    --card: 222 47% 11%;              /* rgb(15 23 42)    --c-surface */
-    --card-foreground: 210 40% 98%;
+    --card: 226 38% 11%;              /* rgb(17 22 38)    --c-surface */
+    --card-foreground: 223 45% 96%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 226 38% 11%;
+    --popover-foreground: 223 45% 96%;
 
-    --primary: 198 93% 60%;           /* rgb(56 189 248)  --c-accent */
-    --primary-foreground: 196 80% 16%;/* rgb(8 47 73)     --c-accent-fg */
+    --primary: 234 89% 74%;           /* rgb(129 140 248) --c-accent (Light Purple) */
+    --primary-foreground: 240 43% 14%;/* rgb(20 20 50)    --c-accent-fg */
 
-    --secondary: 222 42% 15%;         /* rgb(22 31 54)    --c-surface-2 */
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 226 35% 15%;         /* rgb(24 30 50)    --c-surface-2 */
+    --secondary-foreground: 223 45% 96%;
 
-    --muted: 217 33% 17%;             /* rgb(30 41 59)    --c-surface-hover */
-    --muted-foreground: 215 20% 65%;  /* rgb(148 163 184) --c-ink-2 */
+    --muted: 225 32% 20%;             /* rgb(34 41 66)    --c-surface-hover */
+    --muted-foreground: 221 30% 83%;  /* rgb(198 206 224) --c-ink-2 */
 
-    --accent: 198 93% 60%;
-    --accent-foreground: 196 80% 16%;
+    --accent: 234 89% 74%;
+    --accent-foreground: 240 43% 14%;
 
-    --destructive: 350 95% 71%;       /* rgb(251 113 133) --c-danger */
+    --destructive: 351 95% 71%;       /* rgb(251 113 133) --c-danger */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 17%;            /* rgb(30 41 59)    --c-line */
-    --input: 217 33% 17%;
-    --ring: 198 93% 60%;
+    --border: 226 31% 20%;            /* rgb(35 42 66)    --c-line */
+    --input: 226 31% 20%;
+    --ring: 234 89% 74%;
 
     --radius: 0.5rem;
     --shadow-card: none;
@@ -91,8 +91,8 @@
   }
 
   h1, h2 {
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
