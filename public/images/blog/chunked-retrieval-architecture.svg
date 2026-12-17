@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Chunked Metadata Retrieval Architecture">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Chunked Metadata Retrieval Architecture</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">SPLIT LARGE PACKAGE.XML BY TYPE TO ELIMINATE 10,000-FILE TIMEOUTS</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="125" width="240" height="220" rx="12" fill="#111626" stroke="#232a42" stroke-width="2"/>
+  <text x="60" y="160" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">MONOLITHIC RETRIEVE</text>
+  <text x="60" y="195" fill="#fb7185" font-family="Inter,sans-serif" font-size="16" font-weight="700">200+ Metadata Types</text>
+  <text x="60" y="230" fill="#94a3b8" font-family="Inter,sans-serif" font-size="13">Hits 10,000-file / 39MB</text>
+  <text x="60" y="255" fill="#fb7185" font-family="JetBrains Mono,monospace" font-size="12">ERROR: LIMIT_EXCEEDED</text>
+
+  <rect x="330" y="125" width="590" height="220" rx="12" fill="#111626" stroke="#818cf8" stroke-width="2"/>
+  <text x="355" y="160" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">DEPLOYORG PER-TYPE CHUNK QUEUE</text>
+  <text x="355" y="195" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">Chunk 1: ApexClass (412)       [RETRIEVED 2.4s]</text>
+  <text x="355" y="225" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">Chunk 2: CustomObject (184)    [RETRIEVED 3.1s]</text>
+  <text x="355" y="255" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="13">Chunk 3: Flow (96)             [RUNNING...]</text>
+  <text x="355" y="285" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="13">Chunk 4: Profile &amp; PermSet     [QUEUED]</text>
+
+</svg>

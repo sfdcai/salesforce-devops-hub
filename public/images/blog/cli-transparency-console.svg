@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="100% sf CLI Transparency &amp; Live Audit Stream">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">100% sf CLI Transparency &amp; Live Audit Stream</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">EVERY COMMAND, FLAG, STDOUT LINE, AND EXIT CODE LOGGED IN REAL TIME</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="120" width="880" height="230" rx="12" fill="#111626" stroke="#818cf8" stroke-width="2"/>
+  <text x="65" y="155" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">$ sf project deploy start --manifest delta.xml --target-org prod-eu --test-level RunLocalTests --json</text>
+  <text x="65" y="195" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">[14:02:11] Queued Deploy ID: 0Af8d000019xK2Q</text>
+  <text x="65" y="225" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">[14:02:14] Components: 18/18 deployed | Apex Tests: 48/48 passed</text>
+  <text x="65" y="255" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">[14:02:19] Status: Succeeded (8.4s) — Audit log archived to job #1048</text>
+  <text x="65" y="305" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="13">Copy exact CLI command for local reproduction or export full log for compliance.</text>
+
+</svg>

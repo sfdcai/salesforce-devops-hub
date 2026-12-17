@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Per-Tenant Filesystem &amp; Workspace Isolation">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Per-Tenant Filesystem &amp; Workspace Isolation</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">SANDBOXED SF CLI EXECUTION • ZERO CROSS-TENANT CONTAMINATION</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="120" width="270" height="230" rx="12" fill="#111626" stroke="#4f46e5" stroke-width="2"/>
+  <text x="65" y="155" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">TENANT A WORKSPACE</text>
+  <text x="65" y="190" fill="#f0f3fa" font-family="JetBrains Mono,monospace" font-size="12">/data/tenants/t_a/</text>
+  <text x="65" y="225" fill="#94a3b8" font-family="Inter,sans-serif" font-size="13">Isolated OAuth Tokens</text>
+  <text x="65" y="255" fill="#94a3b8" font-family="Inter,sans-serif" font-size="13">Dedicated SQLite Scope</text>
+  <text x="65" y="285" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">UID/RBAC Boundary Enforced</text>
+
+  <rect x="345" y="120" width="270" height="230" rx="12" fill="#111626" stroke="#4f46e5" stroke-width="2"/>
+  <text x="370" y="155" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">TENANT B WORKSPACE</text>
+  <text x="370" y="190" fill="#f0f3fa" font-family="JetBrains Mono,monospace" font-size="12">/data/tenants/t_b/</text>
+  <text x="370" y="225" fill="#94a3b8" font-family="Inter,sans-serif" font-size="13">Isolated OAuth Tokens</text>
+  <text x="370" y="255" fill="#94a3b8" font-family="Inter,sans-serif" font-size="13">Separate sf CLI Home</text>
+  <text x="370" y="285" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">Zero Shared Temp Dir</text>
+
+  <rect x="650" y="120" width="270" height="230" rx="12" fill="#111626" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="155" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">AUDIT &amp; GOVERNANCE</text>
+  <text x="675" y="195" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="13">Path-Traversal Guards</text>
+  <text x="675" y="230" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="13">Role-Based Approvals</text>
+  <text x="675" y="265" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="13">Immutable Job Audit Log</text>
+
+</svg>

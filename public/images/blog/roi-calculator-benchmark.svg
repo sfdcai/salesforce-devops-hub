@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Salesforce DevOps ROI &amp; Time Recovery">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Salesforce DevOps ROI &amp; Time Recovery</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">MANUAL CHANGE SETS (48m) vs DEPLOYORG DELTA PIPELINE (12m)</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="120" width="410" height="230" rx="12" fill="#111626" stroke="#fb7185" stroke-width="2"/>
+  <text x="65" y="155" fill="#fb7185" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">MANUAL CHANGE SETS • 48 MIN AVG</text>
+  <text x="65" y="195" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="15">Component Picking: 22 min</text>
+  <text x="65" y="228" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="15">Upload + Blind Wait: 18 min</text>
+  <text x="65" y="261" fill="#fb7185" font-family="Inter,sans-serif" font-size="15">34% Failure Rework: +24 min</text>
+  <text x="65" y="315" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">~780 hrs/yr lost on 15 deploys/wk</text>
+
+  <rect x="510" y="120" width="410" height="230" rx="12" fill="#111626" stroke="#818cf8" stroke-width="2"/>
+  <text x="535" y="155" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">DEPLOYORG PIPELINE • 12 MIN AVG</text>
+  <text x="535" y="195" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="15">Auto-Generated Manifest: 1 min</text>
+  <text x="535" y="228" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="15">Parity Diff + Delta: 4 min</text>
+  <text x="535" y="261" fill="#34d399" font-family="Inter,sans-serif" font-size="15">94% First-Attempt Green: 7 min</text>
+  <text x="535" y="315" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">73% Faster • 11-Day Payback</text>
+
+</svg>

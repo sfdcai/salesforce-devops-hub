@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Tiered Auto-Retry Deployment Engine">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Tiered Auto-Retry Deployment Engine</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">ISOLATE FAILING COMPONENTS AUTOMATICALLY WITHOUT BLOCKING THE RELEASE</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="130" width="260" height="210" rx="12" fill="#111626" stroke="#818cf8" stroke-width="2"/>
+  <text x="60" y="165" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">PASS 1: FULL DELTA (48)</text>
+  <text x="60" y="200" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="14">47 components pass</text>
+  <text x="60" y="230" fill="#fb7185" font-family="JetBrains Mono,monospace" font-size="12">1 fails: LegacyReport.xml</text>
+
+  <rect x="350" y="130" width="260" height="210" rx="12" fill="#111626" stroke="#fbbf24" stroke-width="2"/>
+  <text x="370" y="165" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">PASS 2: AUTO-PRUNE</text>
+  <text x="370" y="200" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="14">Parses sf JSON failure</text>
+  <text x="370" y="230" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="12">Drops LegacyReport.xml</text>
+
+  <rect x="660" y="130" width="260" height="210" rx="12" fill="#111626" stroke="#34d399" stroke-width="2"/>
+  <text x="680" y="165" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">PASS 3: GREEN DEPLOY</text>
+  <text x="680" y="200" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="14">47/47 shipped cleanly</text>
+  <text x="680" y="230" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">1 quarantined for review</text>
+
+</svg>

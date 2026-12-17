@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Risk-Free Adoption: Always-Free Tier vs 14-Day Trials">
+  <rect width="960" height="400" rx="16" fill="#0a0d18"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="#232a42" stroke-width="2"/>
+  <text x="40" y="48" fill="#f0f3fa" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Risk-Free Adoption: Always-Free Tier vs 14-Day Trials</text>
+  <text x="40" y="72" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12">PROVE DEPLOYMENT ROI ON REAL PRODUCTION RELEASES BEFORE UPGRADING</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#232a42" stroke-width="1"/>
+  
+  <rect x="40" y="130" width="880" height="210" rx="12" fill="#111626" stroke="#818cf8" stroke-width="2"/>
+  <text x="65" y="165" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">DEPLOYORG FREE TIER • NO EXPIRY</text>
+  <text x="65" y="205" fill="#f0f3fa" font-family="Inter,sans-serif" font-size="16">1 Project  •  2 Connected Orgs  •  2 GB Workspace  •  30 Retrieves / 10 Deploys per month</text>
+  <text x="65" y="245" fill="#94a3b8" font-family="Inter,sans-serif" font-size="14">Full sf CLI transparency, Profile Parity Matrix, Delta Builder, and HTML Diff Reports included.</text>
+  <text x="65" y="295" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">WEEK 1-2: Run real pilot → Measure time saved → Present real numbers to leadership</text>
+
+</svg>
