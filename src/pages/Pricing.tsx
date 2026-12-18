@@ -27,12 +27,13 @@ const plans = [
   },
   {
     name: "Pro (Specialized Suite)",
-    price: "$0",
-    period: "free presentation access",
-    desc: "Full specialized DevOps & automation suite for architects and teams. 100% free during presentation launch.",
-    cta: "Get Pro Free",
-    href: "/app?mode=register",
+    price: "Coming Soon",
+    period: "",
+    desc: "Full specialized DevOps & automation suite for architects and teams. Launching soon.",
+    cta: "Coming Soon",
+    href: "",
     highlight: true,
+    comingSoon: true,
     features: [
       { label: "20 projects", included: true },
       { label: "10 orgs", included: true },
@@ -97,12 +98,14 @@ export default function Pricing() {
                   }`}
                 >
                   {plan.highlight && (
-                    <span className="inline-block text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold mb-3">SPECIAL LAUNCH OFFER • 100% FREE</span>
+                    <span className="inline-block text-xs font-mono text-amber-600 dark:text-amber-400 font-bold mb-3">
+                      {plan.comingSoon ? "COMING SOON" : "SPECIAL LAUNCH OFFER"}
+                    </span>
                   )}
                   <h3 className="text-xl font-semibold mb-1">{plan.name}</h3>
                   <div className="flex items-baseline gap-1 mb-2">
                     <span className="text-3xl font-bold font-mono">{plan.price}</span>
-                    <span className="text-sm text-muted-foreground">/ {plan.period}</span>
+                    {plan.period && <span className="text-sm text-muted-foreground">/ {plan.period}</span>}
                   </div>
                   <p className="text-sm text-muted-foreground mb-6">{plan.desc}</p>
 
@@ -121,15 +124,26 @@ export default function Pricing() {
                     ))}
                   </ul>
 
-                  <a href={plan.href}>
+                  {plan.comingSoon ? (
                     <Button
-                      variant={plan.highlight ? "default" : "outline"}
-                      className="w-full"
+                      variant="secondary"
+                      className="w-full cursor-not-allowed opacity-80"
                       size="lg"
+                      disabled
                     >
-                      {plan.cta} {plan.highlight && <ArrowRight className="ml-1 h-4 w-4" />}
+                      {plan.cta}
                     </Button>
-                  </a>
+                  ) : (
+                    <a href={plan.href}>
+                      <Button
+                        variant={plan.highlight ? "default" : "outline"}
+                        className="w-full"
+                        size="lg"
+                      >
+                        {plan.cta} {plan.highlight && <ArrowRight className="ml-1 h-4 w-4" />}
+                      </Button>
+                    </a>
+                  )}
                 </div>
               </ScrollReveal>
             ))}
