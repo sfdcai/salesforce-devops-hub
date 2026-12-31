@@ -15,6 +15,11 @@ jobs:
     name: Security Scan, Build & Link Check
     runs-on: ubuntu-latest
     steps:
+      - name: Harden Runner (Egress Audit)
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -43,6 +48,7 @@ jobs:
       - name: Install & Build
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+          npx --yes knip --no-exit-code || true
           npm run build
 
       - name: Check Internal Links (Lychee)
@@ -65,6 +71,11 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
+      - name: Harden Runner (Egress Audit)
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+
       - name: Download Build Artifact
         uses: actions/download-artifact@v4
         with:
@@ -86,3 +97,18 @@ jobs:
             echo "GET https://deployorg.com${path} -> $code"
             test "$code" = "200"
           done
+
+      - name: Nuclei Misconfig Scan
+        uses: projectdiscovery/nuclei-action@v3.1.1
+        continue-on-error: true
+        with:
+          target: https://deployorg.com/
+          flags: "-severity medium,high,critical -silent"
+
+      - name: Lighthouse CI Audit
+        uses: treosh/lighthouse-ci-action@13.9.0
+        continue-on-error: true
+        with:
+          urls: |
+            https://deployorg.com/
+          temporaryPublicStorage: true
