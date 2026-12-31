@@ -15,6 +15,7 @@ import Sustainability from "./pages/Sustainability.tsx";
 import CaseStudies from "./pages/CaseStudies.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Terms from "./pages/Terms.tsx";
+import Tools from "./pages/Tools.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/guide" element={<BlogPost forcedSlug="guide" />} />
+          <Route path="/tools" element={<Tools />} />
           <Route path="/sustainability" element={<Sustainability />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/privacy" element={<Privacy />} />

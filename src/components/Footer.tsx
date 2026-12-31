@@ -9,6 +9,7 @@ const footerLinks = {
     { label: "Case Studies", to: "/case-studies" },
   ],
   Resources: [
+    { label: "Free Tools", to: "/tools" },
     { label: "Blog", to: "/blog" },
     { label: "User Guide", to: "https://app.deployorg.com/guide", external: true },
     { label: "Sustainability", to: "/sustainability" },

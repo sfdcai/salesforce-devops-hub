@@ -6,6 +6,7 @@ import { BrandWordmark } from "@/components/BrandLogo";
 
 const navLinks = [
   { label: "Features", to: "/features" },
+  { label: "Tools", to: "/tools" },
   { label: "Comparisons", to: "/comparisons" },
   { label: "Case Studies", to: "/case-studies" },
   { label: "Pricing", to: "/pricing" },

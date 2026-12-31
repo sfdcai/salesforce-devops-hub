@@ -60,6 +60,13 @@ const coreRoutes = [
     lead: "Four deterministic stages backed by your local Salesforce CLI binary.",
   },
   {
+    route: "/tools",
+    title: "Free SFDX Error Decoder & package.xml Generator | DeployOrg",
+    description: "Decode 'SFDX: Deploy This Source to Org failed to run' errors and generate valid Salesforce package.xml manifests online — 100% client-side.",
+    h1: "SFDX Error Decoder & package.xml Generator",
+    lead: "Diagnose cryptic Salesforce CLI failures and build clean delta manifests in seconds — zero metadata egress.",
+  },
+  {
     route: "/comparisons",
     title: "Copado vs Gearset vs Flosum vs DeployOrg | Salesforce CI/CD Comparison",
     description: "Compare Copado, Gearset, Flosum, Salesforce DevOps Center, and DeployOrg on architecture, pricing, delta deployments, and zero metadata egress.",
