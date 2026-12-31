@@ -61,8 +61,8 @@ const coreRoutes = [
   },
   {
     route: "/comparisons",
-    title: "DeployOrg vs Change Sets, DevOps Center & Gearset | DeployOrg",
-    description: "Compare DeployOrg against Salesforce Change Sets, DevOps Center, and hosted SaaS CI/CD tools.",
+    title: "Copado vs Gearset vs Flosum vs DeployOrg | Salesforce CI/CD Comparison",
+    description: "Compare Copado, Gearset, Flosum, Salesforce DevOps Center, and DeployOrg on architecture, pricing, delta deployments, and zero metadata egress.",
     h1: "How DeployOrg stacks up.",
     lead: "Deterministic delta deployments with zero metadata egress.",
   },
@@ -157,22 +157,56 @@ for (const r of coreRoutes) {
   });
 }
 
+function truncateMeta(str = "", max = 155) {
+  const clean = String(str).replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+}
+
+function stripMd(str = "") {
+  return String(str).replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^#+\s+/gm, "");
+}
+
 for (const post of allPosts) {
   const route = `/blog/${post.slug}`;
   const canonical = `https://deployorg.com${route}`;
-  const preview = post.content ? `<p>${esc(post.content.slice(0, 600))}</p>` : "";
+  const preview = post.content ? `<p>${esc(stripMd(post.content.slice(0, 600)))}</p>` : "";
+  const desc = truncateMeta(post.excerpt);
   writePrerendered(route, {
     title: `${post.title} | DeployOrg`,
-    description: post.excerpt,
+    description: desc,
     canonical,
     bodyHtml: `<article><h1>${esc(post.title)}</h1><p>${esc(post.excerpt)}</p>${preview}</article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       headline: post.title,
-      description: post.excerpt,
+      description: desc,
       datePublished: post.date,
       url: canonical,
+      publisher: { "@type": "Organization", name: "DeployOrg", url: "https://deployorg.com" },
+    },
+  });
+}
+
+// Prerender /guide alias directly for high-impression SFDX deploy/retrieve error queries
+const guidePost = allPosts.find((p) => p.slug === "guide");
+if (guidePost) {
+  const guideTitle = "Fix SFDX 'deploy this source to org failed to run' & Retrieve Errors | DeployOrg";
+  const guideDesc = "Step-by-step guide to diagnose and fix SFDX 'deploy this source to org failed to run' and 'retrieve this source from org failed to run' errors in under 5 minutes.";
+  const preview = guidePost.content ? `<p>${esc(stripMd(guidePost.content.slice(0, 600)))}</p>` : "";
+  writePrerendered("/guide", {
+    title: guideTitle,
+    description: guideDesc,
+    canonical: "https://deployorg.com/guide",
+    bodyHtml: `<article><h1>${esc(guidePost.title)}</h1><p>${esc(guideDesc)}</p>${preview}</article>`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: guideTitle,
+      description: guideDesc,
+      datePublished: guidePost.date,
+      url: "https://deployorg.com/guide",
       publisher: { "@type": "Organization", name: "DeployOrg", url: "https://deployorg.com" },
     },
   });

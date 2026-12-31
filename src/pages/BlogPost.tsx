@@ -199,8 +199,9 @@ const postContent: Record<string, string[]> = {
 ],
 };
 
-export default function BlogPost() {
-  const { slug } = useParams<{ slug: string }>();
+export default function BlogPost({ forcedSlug }: { forcedSlug?: string } = {}) {
+  const { slug: paramSlug } = useParams<{ slug: string }>();
+  const slug = forcedSlug || paramSlug;
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) return <Navigate to="/blog" replace />;
